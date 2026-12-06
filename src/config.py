@@ -105,7 +105,7 @@ class Settings(BaseSettings):
     # Email
     resend_from_email: str = "onboarding@resend.dev"
     smtp_host: str = "smtp.gmail.com"
-    smtp_port: int = 587
+    smtp_port: int = 443
     smtp_use_tls: bool = True
 
     # "Someone new who matches you joined" notifications
