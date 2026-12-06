@@ -1,0 +1,17 @@
+{% extends "layouts/app.html" %}
+{% set active = "events" %}
+{% block title %}Events — {{ app_name }}{% endblock %}
+{% block app_content %}
+<header class="topbar"><span class="t-title">Events</span>
+  <div class="t-actions"><button class="btn btn-primary btn-sm hide-mobile" id="create-btn-desktop"><svg class="icon"><use href="#i-plus"/></svg>Host an event</button></div>
+</header>
+<div class="page page-narrow">
+  <div class="chip-group" id="tabs" style="margin-bottom:18px">
+    <button class="chip chip-selected" data-tab="all">Upcoming</button>
+    <button class="chip" data-tab="mine">Going</button>
+  </div>
+  <div id="events-list">{% for _ in range(3) %}<div class="skeleton" style="height:140px;margin-bottom:14px"></div>{% endfor %}</div>
+</div>
+<button class="fab hide-desktop" id="create-event-fab" aria-label="Host an event"><svg class="icon"><use href="#i-plus"/></svg></button>
+{% endblock %}
+{% block scripts %}<script src="/static/js/pages/events.js?v={{ asset_v }}"></script>{% endblock %}

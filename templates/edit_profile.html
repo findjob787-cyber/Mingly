@@ -1,0 +1,58 @@
+{% extends "layouts/app.html" %}
+{% set active = "me" %}
+{% block title %}Edit profile — {{ app_name }}{% endblock %}
+{% block app_content %}
+<header class="topbar">
+  <a href="/me" class="icon-btn" aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></a>
+  <span class="t-title">Edit profile</span>
+  <a class="btn btn-secondary btn-sm" id="preview-link" href="/me">Preview</a>
+</header>
+<div class="page page-narrow">
+  <form id="edit-form" novalidate>
+    <section class="card" id="photos">
+      <h4 class="card-title">Photos</h4>
+      <div class="photo-slots">
+        <a class="photo-slot" id="slot-1" href="/profile/face" title="Retake verification selfie"><span class="ps-label">Main &middot; selfie</span><span class="ps-plus"><svg class="icon"><use href="#i-camera"/></svg></span></a>
+        <label class="photo-slot" id="slot-5" for="photo-5"><span class="ps-label">Selfie 2</span><span class="ps-plus"><svg class="icon"><use href="#i-camera"/></svg></span>
+          <input type="file" id="photo-5" accept="image/jpeg,image/png,image/webp" capture="user" hidden /></label>
+        {% for slot in [2, 3, 4] %}
+        <label class="photo-slot" id="slot-{{ slot }}" for="photo-{{ slot }}"><span class="ps-label">Photo {{ slot - 1 }}</span><span class="ps-plus"><svg class="icon"><use href="#i-plus"/></svg></span>
+          <input type="file" id="photo-{{ slot }}" accept="image/jpeg,image/png,image/webp" hidden /></label>
+        {% endfor %}
+      </div>
+      <p class="faint" style="margin:10px 0 0"><strong>5 pictures needed:</strong> 2 selfies (your verified selfie is the main photo) and 3 photos of you. JPG, PNG or WEBP, up to 8 MB each. <span id="photo-count"></span></p>
+    </section>
+
+    <section class="card">
+      <h4 class="card-title">About you</h4>
+      <div class="field"><label for="display_name">Name</label><input type="text" id="display_name" maxlength="60" /></div>
+      <div class="field"><div class="label-row"><label for="bio">Bio <span class="req">*</span></label><button type="button" class="btn btn-ghost btn-sm btn-auto hidden" id="bio-ai"><svg class="icon"><use href="#i-sparkle"/></svg>Help me write</button></div><textarea id="bio" maxlength="1000" placeholder="What makes you, you?"></textarea>
+        <div class="input-hint"><span>Minimum 20 words</span><span id="bio-count">0 / 20 words</span></div></div>
+      <div class="grid-2">
+        <div class="field"><label for="work_title">Job title</label><input type="text" id="work_title" maxlength="100" placeholder="Product Designer" /></div>
+        <div class="field"><label for="work_company">Company</label><input type="text" id="work_company" maxlength="100" placeholder="Where you work" /></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label for="language">Language</label>
+          <select id="language"><option value="">Select</option>
+            {% for l in ["English","Hindi","Punjabi","Bengali","Tamil","Telugu","Marathi","Gujarati","Kannada","Malayalam","Urdu","Other"] %}<option value="{{ l }}">{{ l }}</option>{% endfor %}
+          </select></div>
+        <div class="field"><label for="height_cm">Height (cm)</label><input type="number" id="height_cm" min="90" max="250" inputmode="numeric" /></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h4 class="card-title">Matching answers</h4>
+      <nav class="menu-list">
+        <a href="/profile/onboarding/0">Interested in, intentions, lifestyle &amp; interests<span class="chev"><svg class="icon"><use href="#i-chev"/></svg></span></a>
+      </nav>
+    </section>
+
+    <div style="position:sticky;bottom:calc(var(--nav-h) + var(--safe-b) + 8px);margin-top:18px">
+      <button class="btn btn-primary" id="save-btn" type="submit">Save changes</button>
+    </div>
+    <div class="alert" id="form-alert"></div>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/pages/edit_profile.js?v={{ asset_v }}"></script>{% endblock %}

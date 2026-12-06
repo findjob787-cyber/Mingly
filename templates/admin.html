@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#120a1a" />
+  <title>{{ app_name }} · Control</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/logo.svg" />
+  <link rel="stylesheet" href="/static/css/style.css?v={{ asset_v }}" />
+  <link rel="stylesheet" href="/static/css/admin.css?v={{ asset_v }}" />
+</head>
+<body class="adm" data-base="{{ admin_base }}">
+  {% include "partials/icons.html" %}
+
+  <!-- Login: only ADMIN_EMAIL + ADMIN_PASSWORD from .env -->
+  <main id="adm-login" class="adm-login hidden">
+    <form id="login-form" class="adm-card" novalidate>
+      <div class="adm-brand"><img src="/static/img/logo.svg" alt="" />{{ app_name }} <span>Control</span></div>
+      <div class="field"><label for="a-email">Email</label><input type="email" id="a-email" autocomplete="username" /></div>
+      <div class="field"><label for="a-pass">Password</label><input type="password" id="a-pass" autocomplete="current-password" /></div>
+      <button class="btn btn-primary" id="a-login" type="submit">Log in</button>
+      <div class="alert" id="a-alert"></div>
+    </form>
+  </main>
+
+  <!-- Dashboard -->
+  <div id="adm-app" class="hidden">
+    <header class="adm-top">
+      <div class="adm-brand"><img src="/static/img/logo.svg" alt="" />{{ app_name }} <span>Control</span></div>
+      <nav class="adm-tabs" role="tablist">
+        <button class="on" data-view="overview">Overview</button>
+        <button data-view="users">Users</button>
+      </nav>
+      <button class="btn btn-ghost btn-sm btn-auto" id="a-logout">Log out</button>
+    </header>
+
+    <section id="view-overview" class="adm-view">
+      <div class="adm-toolbar">
+        <h1>Overview</h1>
+        <div class="adm-range" role="group" aria-label="Date range">
+          <button data-days="7">7 days</button><button data-days="30" class="on">30 days</button><button data-days="90">90 days</button>
+        </div>
+      </div>
+      <div class="adm-tiles" id="tiles"></div>
+      <div class="adm-chart-card">
+        <div class="adm-chart-head"><h3>Requests per hour</h3><span class="faint">last 48 hours &middot; pages + API + chat connections</span>
+          <button class="btn-link adm-table-btn" data-table="hourly">Table</button></div>
+        <div class="adm-chart" id="chart-hourly"></div>
+      </div>
+      <div class="adm-grid2">
+        <div class="adm-chart-card"><div class="adm-chart-head"><h3>Sign-ups per day</h3><button class="btn-link adm-table-btn" data-table="signups">Table</button></div><div class="adm-chart" id="chart-signups"></div></div>
+        <div class="adm-chart-card"><div class="adm-chart-head"><h3>Messages per day</h3><button class="btn-link adm-table-btn" data-table="messages">Table</button></div><div class="adm-chart" id="chart-messages"></div></div>
+        <div class="adm-chart-card"><div class="adm-chart-head"><h3>Likes per day</h3><button class="btn-link adm-table-btn" data-table="likes">Table</button></div><div class="adm-chart" id="chart-likes"></div></div>
+        <div class="adm-chart-card"><div class="adm-chart-head"><h3>Matches per day</h3><button class="btn-link adm-table-btn" data-table="matches">Table</button></div><div class="adm-chart" id="chart-matches"></div></div>
+      </div>
+    </section>
+
+    <section id="view-users" class="adm-view hidden">
+      <div class="adm-toolbar">
+        <h1>Users <span class="faint" id="u-total"></span></h1>
+        <div class="adm-filters">
+          <input type="search" id="u-q" placeholder="Search name, email, phone, city, id" />
+          <select id="u-filter" aria-label="Filter">
+            <option value="all">All users</option><option value="active">Active (7 days)</option>
+            <option value="complete">Complete profiles</option><option value="incomplete">Incomplete</option>
+            <option value="paused">Paused</option>
+          </select>
+        </div>
+      </div>
+      <div class="adm-bulk" id="bulk">
+        <span id="bulk-count">0 selected</span>
+        <button class="btn btn-sm btn-auto adm-danger" id="bulk-delete" disabled>Delete selected</button>
+        <button class="btn btn-sm btn-auto btn-ghost adm-danger-ghost" id="delete-all">Delete ALL matching&hellip;</button>
+      </div>
+      <div class="adm-table-wrap">
+        <table class="adm-table">
+          <thead><tr>
+            <th><input type="checkbox" id="sel-all" aria-label="Select all on this page" /></th>
+            <th>User</th><th>Email / phone</th><th>Gender &rarr; wants</th><th>Age &middot; city</th><th>Status</th><th>Joined</th><th>Last active</th><th></th>
+          </tr></thead>
+          <tbody id="u-rows"></tbody>
+        </table>
+      </div>
+      <div class="adm-pager"><button class="btn btn-ghost btn-sm btn-auto" id="prev">Previous</button><span id="pageinfo"></span><button class="btn btn-ghost btn-sm btn-auto" id="next">Next</button></div>
+    </section>
+  </div>
+
+  <div id="adm-modal" class="adm-modal hidden" role="dialog" aria-modal="true"><div class="adm-modal-card" id="adm-modal-card"></div></div>
+  <div id="adm-tip" class="adm-tip hidden" role="tooltip"></div>
+  <div id="adm-toast" class="adm-toast hidden" role="status"></div>
+  <script src="/static/js/admin.js?v={{ asset_v }}"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{% extends "layouts/app.html" %}
+{% set active = "me" %}
+{% block title %}Safety centre — {{ app_name }}{% endblock %}
+{% block app_content %}
+<header class="topbar">
+  <a href="/me" class="icon-btn" aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></a>
+  <span class="t-title">Safety centre</span>
+</header>
+<div class="page page-narrow">
+  <div class="hero-banner"><svg class="icon" style="color:var(--success)"><use href="#i-shield"/></svg>
+    <div><strong>Your safety comes first</strong><div class="faint">Every {{ app_name }} profile is verified by a trusted source and every message is end-to-end encrypted.</div></div></div>
+
+  <section class="card">
+    <h4 class="card-title">How we protect you</h4>
+    <div class="facts-grid">
+      <div class="fact"><svg class="icon"><use href="#i-badge"/></svg><div><small>Identity</small><b>Verified by a trusted source</b></div></div>
+      <div class="fact"><svg class="icon"><use href="#i-lock"/></svg><div><small>Privacy</small><b>End-to-end encrypted</b></div></div>
+      <div class="fact"><svg class="icon"><use href="#i-phone"/></svg><div><small>Contact</small><b>Number hidden until match</b></div></div>
+      <div class="fact"><svg class="icon"><use href="#i-ban"/></svg><div><small>Control</small><b>Block &amp; report anytime</b></div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h4 class="card-title">Dating safely</h4>
+    <ul class="feature-list">
+      <li><svg class="icon"><use href="#i-check"/></svg>Meet for the first time in a busy public place.</li>
+      <li><svg class="icon"><use href="#i-check"/></svg>Tell a friend where you're going and who you're meeting.</li>
+      <li><svg class="icon"><use href="#i-check"/></svg>Never send money, gift cards or OTPs to someone you met online.</li>
+      <li><svg class="icon"><use href="#i-check"/></svg>Keep conversations on {{ app_name }} until you feel comfortable.</li>
+      <li><svg class="icon"><use href="#i-check"/></svg>Trust your instincts &mdash; you can unmatch or block at any time.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h4 class="card-title">Need help right now?</h4>
+    <p class="muted" style="margin-top:0">If you're in immediate danger, call the national emergency number <strong style="color:var(--text)">112</strong>. Women's helpline: <strong style="color:var(--text)">1091</strong>. Cyber crime: <strong style="color:var(--text)">1930</strong>.</p>
+    <p class="muted" style="margin-bottom:0">To report someone, open their profile or your chat with them and tap <strong style="color:var(--text)">Report</strong>. Reports are confidential.</p>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/pages/chrome.js?v={{ asset_v }}"></script>{% endblock %}

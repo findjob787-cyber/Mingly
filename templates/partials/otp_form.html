@@ -1,0 +1,9 @@
+<form id="otp-form" novalidate>
+  <div class="otp-inputs" id="otp-inputs">
+    {% for _ in range(6) %}<input class="otp-digit" type="text" inputmode="numeric" maxlength="6" aria-label="Digit {{ loop.index }}" />{% endfor %}
+  </div>
+  <button class="btn btn-primary" id="verify-btn" type="submit" style="margin-top:22px">Verify</button>
+  <div class="alert" id="form-alert"></div>
+  <div style="text-align:center;margin-top:10px"><button type="button" class="btn-link" id="resend-btn">Resend code</button></div>
+  <div class="dev-hint" id="dev-hint"></div>
+</form>

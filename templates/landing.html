@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+{% block title %}{{ app_name }} — Verified people. Real sparks.{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/landing.css?v={{ asset_v }}" />{% endblock %}
+{% block body %}
+{# Cards for the visuals. If you add your own images to static/img/landing/
+   (jpg/png/webp, any names), they're used in this order; otherwise the
+   built-in gradient artwork is shown. #}
+{% set cards = [
+  ("Aanya", 26, "Books · Chai · Hikes", "#ff3d7f", "#ff8a4c", "&#127748;"),
+  ("Kabir", 28, "Street food · Films", "#8a3dff", "#ff3d7f", "&#127836;"),
+  ("Meera", 25, "Travel · Photography", "#1f8bff", "#7b5cff", "&#128247;"),
+  ("Rohan", 27, "Gym · Gaming · Tech", "#11b38a", "#1f8bff", "&#127918;"),
+  ("Zoya", 24, "Music · Concerts", "#f5a623", "#ff5e3a", "&#127925;"),
+  ("Dev", 29, "Running · Startups", "#ff5e8a", "#8a3dff", "&#127939;"),
+] %}
+{% macro card(c, i, cls="") -%}
+  {% set img = landing_images[i % landing_images|length] if landing_images else None %}
+  <div class="lp-card {{ cls }}" style="--c1:{{ c[3] }};--c2:{{ c[4] }};{% if img %}background-image:linear-gradient(180deg,transparent 45%,rgba(12,5,18,.85)),url('{{ img }}');{% endif %}">
+    {% if not img %}<span class="lp-emoji">{{ c[5]|safe }}</span>{% endif %}
+    <span class="lp-verified"><svg class="icon"><use href="#i-badge"/></svg></span>
+    <div class="lp-info"><strong>{{ c[0] }}, {{ c[1] }}</strong><span>{{ c[2] }}</span></div>
+  </div>
+{%- endmacro %}
+
+<div class="landing lp">
+  <nav class="landing-nav lp-nav">
+    <a href="/" class="brand"><img src="/static/img/logo.svg" alt="" />{{ app_name }}</a>
+    <div class="lp-nav-links">
+      <a href="#features" class="hide-mobile">Features</a>
+      <a href="#how" class="hide-mobile">How it works</a>
+      <a href="#pricing" class="hide-mobile">Pricing</a>
+      <a href="#faq" class="hide-mobile">FAQ</a>
+      <a href="/login" class="btn btn-secondary btn-sm" id="nav-login">Log in</a>
+    </div>
+  </nav>
+
+  <!-- 1. Hero -->
+  <header class="lp-hero">
+    <div class="lp-hero-copy reveal">
+      <div class="community-badge" id="community-badge" hidden><span class="cb-dot"></span><span id="community-text"></span></div>
+      <h1>Swipe less.<br><span class="display-italic">Match better.</span></h1>
+      <p>Every profile is selfie-verified. See your match % and exactly why you'd click &mdash; then chat, call and meet people who are actually real.</p>
+      <div class="landing-cta">
+        <a class="btn btn-primary btn-lg" href="/signup" id="cta-signup">Create free account</a>
+        <a class="btn btn-secondary btn-lg" href="/login">I have an account</a>
+      </div>
+      <div class="lp-qr hide-mobile">
+        <img src="/qr.svg" alt="QR code to open {{ app_name }} on your phone" width="96" height="96" />
+        <div><strong>Scan to open on your phone</strong><span>Point your camera here &mdash; no app store needed.</span></div>
+      </div>
+      <div class="trust-row">
+        <span><svg class="icon"><use href="#i-check-circle"/></svg>Selfie-verified profiles</span>
+        <span><svg class="icon"><use href="#i-check-circle"/></svg>Encrypted chats</span>
+        <span><svg class="icon"><use href="#i-check-circle"/></svg>{{ trial_days }}-day free trial</span>
+      </div>
+    </div>
+    <div class="lp-stack reveal" aria-hidden="true">
+      {{ card(cards[2], 2, "s3") }}
+      {{ card(cards[1], 1, "s2") }}
+      {{ card(cards[0], 0, "s1") }}
+      <span class="lp-like-stamp">LIKE</span>
+      <div class="lp-match-pill"><svg class="icon icon-fill"><use href="#i-star"/></svg>92% match</div>
+      <div class="lp-chip c1">&#10084;&#65039; Both love travel</div>
+      <div class="lp-chip c2">&#128172; "Coffee this weekend?"</div>
+    </div>
+    <a href="#strip" class="lp-scroll-hint" aria-label="Scroll down"><span></span></a>
+  </header>
+
+  <!-- 2. Auto-scrolling card strip -->
+  <section class="lp-strip" id="strip" aria-hidden="true">
+    <div class="lp-strip-track">
+      {% for i in range(2) %}{% for c in cards %}{{ card(c, loop.index0, "mini") }}{% endfor %}{% endfor %}
+    </div>
+  </section>
+
+  <!-- Real numbers (shown only once the community is big enough to be meaningful) -->
+  <section class="lp-section lp-stats reveal" id="lp-stats" hidden>
+    <div><b id="st-members">0</b><span>members</span></div>
+    <div><b id="st-active">0</b><span>active this month</span></div>
+    <div><b id="st-cities">0</b><span>cities</span></div>
+  </section>
+
+  <!-- Love art -->
+  <section class="lp-section lp-love">
+    <h2 class="reveal">Made for <span class="display-italic">real connection</span></h2>
+    <div class="lp-love-grid">
+      <figure class="reveal"><img src="/static/img/love/love1.svg" alt="" loading="lazy" /><figcaption>Spark</figcaption></figure>
+      <figure class="reveal"><img src="/static/img/love/love2.svg" alt="" loading="lazy" /><figcaption>Match</figcaption></figure>
+      <figure class="reveal"><img src="/static/img/love/love3.svg" alt="" loading="lazy" /><figcaption>Meet</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 3. How it works -->
+  <section class="lp-section" id="how">
+    <h2 class="reveal">How {{ app_name }} <span class="display-italic">works</span></h2>
+    <div class="lp-steps">
+      <div class="lp-step reveal"><b>1</b><h3>Create your profile</h3><p>Answer a few quick questions about what you're looking for. Let AI help with your bio if you like.</p></div>
+      <div class="lp-step reveal"><b>2</b><h3>Get verified</h3><p>A 10-second live selfie earns the blue badge, so everyone you meet is who they say they are.</p></div>
+      <div class="lp-step reveal"><b>3</b><h3>Like, match, chat</h3><p>Scroll real people near you, double-tap to like, and chat the moment it's mutual.</p></div>
+    </div>
+  </section>
+
+  <!-- 4. Features -->
+  <section class="lp-section" id="features">
+    <h2 class="reveal">Everything you need to <span class="display-italic">find your person</span></h2>
+    <p class="lp-lead reveal">{{ app_name }} is built for people who want something real &mdash; fewer fake profiles, better conversations and dates that actually happen.</p>
+    <div class="lp-features">
+      <div class="lp-feature reveal"><span>&#128248;</span><h3>Swipe through real photos</h3><p>Every profile shows two selfies and three photos. Swipe through pictures, swipe right to like, left to pass &mdash; just like you're used to.</p></div>
+      <div class="lp-feature reveal"><span>&#127919;</span><h3>Match % that explains itself</h3><p>See how compatible you are and exactly why: shared interests, the same relationship goals, lifestyle and values.</p></div>
+      <div class="lp-feature reveal"><span>&#9989;</span><h3>Selfie-verified profiles</h3><p>A 10-second live selfie earns the blue badge. Phone and email are confirmed with a one-time code at signup.</p></div>
+      <div class="lp-feature reveal"><span>&#128172;</span><h3>Chat like WhatsApp</h3><p>Instant messages with read ticks, typing dots, emoji keyboard, photo and file sharing &mdash; all encrypted.</p></div>
+      <div class="lp-feature reveal"><span>&#128222;</span><h3>Voice &amp; video calls</h3><p>Call your match right inside the app before you meet. Your number stays private, and every call shows in the chat.</p></div>
+      <div class="lp-feature reveal"><span>&#10024;</span><h3>Wingman, your AI helper</h3><p>Stuck on what to say? Wingman suggests friendly, funny and flirty replies &mdash; in English, Hindi or Hinglish, the way you talk.</p></div>
+      <div class="lp-feature reveal"><span>&#127881;</span><h3>Events near you</h3><p>Host or join club nights, meetups and parties. See who's going and meet people in real life.</p></div>
+      <div class="lp-feature reveal"><span>&#128205;</span><h3>Nearby &amp; smart filters</h3><p>Choose age range, distance and who you want to see. Nearby shows people closest to you first.</p></div>
+    </div>
+  </section>
+
+  <!-- 4b. In action -->
+  <section class="lp-section lp-demo">
+    <div class="lp-demo-copy reveal">
+      <h2>From <span class="display-italic">hello</span> to first date</h2>
+      <p>Like someone and if they like you back, it's a match. Start with an icebreaker from their profile, keep the conversation going with Wingman, then hop on a video call when you're ready.</p>
+      <ul class="lp-ticks">
+        <li><svg class="icon"><use href="#i-check-circle"/></svg>Icebreakers written from their interests</li>
+        <li><svg class="icon"><use href="#i-check-circle"/></svg>Read ticks and "typing..." in real time</li>
+        <li><svg class="icon"><use href="#i-check-circle"/></svg>Phone and email never shown unless you choose</li>
+      </ul>
+      <a class="btn btn-primary btn-lg btn-auto" href="/signup">Start matching</a>
+    </div>
+    <div class="lp-phone reveal" aria-label="Example chat (illustration)">
+      <div class="lp-phone-notch"></div>
+      <div class="lp-phone-head"><span class="lp-ph-av">A</span><div><b>Aanya, 26</b><small>Active now</small></div><span class="lp-ph-call">&#128249;</span></div>
+      <div class="lp-phone-body">
+        <div class="lp-day">Today</div>
+        <div class="lp-msg them">Hey! Saw you love trekking too &#127956;&#65039;</div>
+        <div class="lp-msg me">Yes! Did Triund last month. You?</div>
+        <div class="lp-msg them">Kedarkantha is on my list &#128525;</div>
+        <div class="lp-msg me">Coffee this weekend to plan it? &#9749;</div>
+        <div class="lp-call-line">&#128249; Video call &middot; 12:40</div>
+        <div class="lp-typing"><i></i><i></i><i></i></div>
+      </div>
+      <div class="lp-phone-bar"><span>&#128578;</span><em>Message</em><span class="lp-send">&#10148;</span></div>
+    </div>
+  </section>
+
+  <!-- 4c. Made for India -->
+  <section class="lp-section lp-india">
+    <h2 class="reveal">Made for <span class="display-italic">India</span></h2>
+    <div class="lp-india-grid">
+      <div class="lp-mini reveal"><b>&#2309;/A</b><h3>Your language</h3><p>Write in English, Hindi or Hinglish &mdash; Wingman replies the same way.</p></div>
+      <div class="lp-mini reveal"><b>&#8377;</b><h3>Fair prices</h3><p>Plans from &#8377;149 for 30 days. Pay with UPI, cards, net banking or wallets.</p></div>
+      <div class="lp-mini reveal"><b>&#128205;</b><h3>Your city</h3><p>Find people and events in your city, or open it up to anywhere in India.</p></div>
+      <div class="lp-mini reveal"><b>&#128274;</b><h3>Your privacy</h3><p>Your number stays hidden. Share contact details only with connections you accept.</p></div>
+    </div>
+  </section>
+
+  <!-- 5. Safety -->
+  <section class="lp-section lp-safety" id="safety">
+    <div class="reveal">
+      <h2>Private by <span class="display-italic">design</span></h2>
+      <p>Your phone number and email stay hidden until you both say yes. Chats are encrypted, and you can block, report or pause your profile anytime.</p>
+    </div>
+    <ul class="lp-safe-list reveal">
+      <li><svg class="icon"><use href="#i-shield"/></svg>Live selfie verification</li>
+      <li><svg class="icon"><use href="#i-lock"/></svg>End-to-end encrypted chats</li>
+      <li><svg class="icon"><use href="#i-ban"/></svg>Block &amp; report in one tap</li>
+      <li><svg class="icon"><use href="#i-pause"/></svg>Pause your profile anytime</li>
+    </ul>
+  </section>
+
+  <!-- 5b. Pricing -->
+  <section class="lp-section" id="pricing">
+    <h2 class="reveal">Simple, <span class="display-italic">honest</span> pricing</h2>
+    <p class="lp-lead reveal">Start free. Upgrade only when you want to chat with more people or call. Every plan lasts 30 days &mdash; a plan you buy while one is running starts when it ends.</p>
+    <div class="lp-pricing">
+      <div class="lp-price reveal">
+        <h3>Free</h3><div class="lp-amt">&#8377;0</div>
+        <ul><li>Swipe, like and match</li><li>Chat with 1 person</li><li>A few full profiles every day</li><li>Join events</li></ul>
+        <a class="btn btn-secondary btn-auto" href="/signup">Join free</a>
+      </div>
+      {% for p in plans %}
+      <div class="lp-price reveal {% if p.badge == 'Most popular' %}hot{% endif %}">
+        {% if p.badge %}<span class="lp-badge">{{ p.badge }}</span>{% endif %}
+        <h3>{{ p.name }}</h3><div class="lp-amt">&#8377;{{ p.price }}<small> / 30 days</small></div>
+        <ul>{% for f in p.features %}<li>{{ f }}</li>{% endfor %}</ul>
+        <a class="btn {% if p.badge == 'Most popular' %}btn-primary{% else %}btn-secondary{% endif %} btn-auto" href="/signup">Choose plan</a>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- 5c. FAQ -->
+  <section class="lp-section lp-faq" id="faq">
+    <h2 class="reveal">Questions, <span class="display-italic">answered</span></h2>
+    <details class="reveal"><summary>Is {{ app_name }} free?</summary><p>Yes. You can sign up, build your profile, swipe, match and chat with one person for free. Paid plans let you chat with more people, unlock calls and see every profile clearly.</p></details>
+    <details class="reveal"><summary>How do you keep fake profiles out?</summary><p>Every account confirms its phone and email with a one-time code. Members also take a live selfie, which earns the blue Verified badge, and every profile needs real photos. You can report or block anyone in one tap.</p></details>
+    <details class="reveal"><summary>Will people see my phone number or email?</summary><p>No. They are hidden everywhere by default &mdash; in Discover, chats and your profile. If you turn on contact sharing in Settings, only people whose connection request you accepted can see them.</p></details>
+    <details class="reveal"><summary>Can I chat in Hindi?</summary><p>Of course. Chat in English, Hindi or Hinglish. Wingman, the AI reply helper, follows the language of your conversation.</p></details>
+    <details class="reveal"><summary>What happens if I buy a second plan?</summary><p>It waits its turn. Your new plan starts automatically the moment the current one ends, so you never lose days.</p></details>
+    <details class="reveal"><summary>Can I take a break?</summary><p>Yes. Pause your profile from Settings to hide from Discover. Your matches and chats stay safe until you come back.</p></details>
+  </section>
+
+  <!-- 6. Final CTA -->
+  <section class="lp-final reveal">
+    <h2>Your person might be <span class="display-italic">one swipe away.</span></h2>
+    <a class="btn btn-primary btn-lg btn-auto" href="/signup">Join {{ app_name }} free</a>
+  </section>
+
+  <footer class="lp-foot">
+    <div class="lp-foot-grid">
+      <div class="lp-foot-brand">
+        <a href="/" class="brand"><img src="/static/img/logo.svg" alt="" />{{ app_name }}</a>
+        <p>Verified people. Real sparks. Dating, chat, calls and events &mdash; made for India.</p>
+        <div class="lp-social">
+          {% for label, url, key in social %}
+          <a href="{{ url or '#' }}" {% if url %}target="_blank" rel="noopener"{% endif %} aria-label="{{ app_name }} on {{ label }}" title="{{ label }}" class="soc-{{ key }}">
+            {% if key == "fb" %}<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 .9-1h2.4V2.1L14 2c-3.6 0-4.4 2.7-4.4 4.4v2.1H7.5v3.8h2.1V22h4.4v-9.7h3l.4-3.8H14z"/></svg>
+            {% elif key == "x" %}<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M17.8 2h3.4l-7.4 8.5L22.5 22h-6.8l-5.3-6.9L4.3 22H.9l7.9-9.1L.5 2h7l4.8 6.3L17.8 2zm-1.2 18h1.9L6.5 3.9H4.5L16.6 20z"/></svg>
+            {% else %}<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>{% endif %}
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+      <div><h4>Product</h4><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="/signup">Create account</a></div>
+      <div><h4>Safety</h4><a href="/safety">Safety centre</a><a href="#faq">Privacy &amp; contact details</a><a href="#faq">Verification</a></div>
+      <div><h4>Account</h4><a href="/login">Log in</a><a href="/signup">Sign up</a><a href="/forgot-password">Forgot password</a></div>
+    </div>
+    <div class="lp-foot-bottom">&copy; {{ app_name }} &middot; Made with &#10084;&#65039; in India &middot; 18+ only</div>
+  </footer>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/pages/landing.js?v={{ asset_v }}"></script>{% endblock %}

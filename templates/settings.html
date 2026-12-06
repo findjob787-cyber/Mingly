@@ -1,0 +1,67 @@
+{% extends "layouts/app.html" %}
+{% set active = "settings" %}
+{% block title %}Settings — {{ app_name }}{% endblock %}
+{% block app_content %}
+<header class="topbar">
+  <a href="/me" class="icon-btn hide-desktop" aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></a>
+  <span class="t-title">Settings</span>
+</header>
+<div class="page page-narrow" id="settings-root">
+  <section class="card">
+    <h4 class="card-title">Discovery</h4>
+    <div class="field">
+      <label class="label">Show me</label>
+      <div class="chip-group" id="interested-in">
+        <button type="button" class="chip" data-v="WOMEN">Women</button>
+        <button type="button" class="chip" data-v="MEN">Men</button>
+        <button type="button" class="chip" data-v="EVERYONE">Everyone</button>
+      </div>
+    </div>
+    <div class="field">
+      <div class="range-head"><span class="label" style="margin:0">Age range</span><strong id="age-label"></strong></div>
+      <div class="dual-range"><input type="range" id="age-min" min="18" max="80" aria-label="Minimum age" /><input type="range" id="age-max" min="18" max="80" aria-label="Maximum age" /></div>
+    </div>
+    <div class="field" style="margin:0">
+      <div class="range-head"><span class="label" style="margin:0">Maximum distance</span><strong id="dist-label"></strong></div>
+      <input type="range" id="distance" min="2" max="500" step="1" aria-label="Maximum distance" />
+    </div>
+  </section>
+
+  <section class="card">
+    <h4 class="card-title">Privacy</h4>
+    <div class="setting-row"><div class="grow"><div class="title">Pause my profile</div><div class="sub">Hide from Discover. Your matches and chats stay.</div></div>
+      <label class="switch"><input type="checkbox" id="is_paused" /><span></span></label></div>
+    <div class="setting-row"><div class="grow"><div class="title">Show my distance</div><div class="sub">Others see roughly how far away you are.</div></div>
+      <label class="switch"><input type="checkbox" id="show_distance" /><span></span></label></div>
+    <div class="setting-row"><div class="grow"><div class="title">Share my phone &amp; email with my connections</div><div class="sub">Off by default. When on, only people whose connection request you accepted can see them &mdash; never in Discover, chats or public profiles.</div></div>
+      <label class="switch"><input type="checkbox" id="share_contact" /><span></span></label></div>
+  </section>
+
+  <section class="card">
+    <h4 class="card-title">Notifications</h4>
+    <div class="setting-row"><div class="grow"><div class="title">Email alerts</div><div class="sub">New people who match you, new matches.</div></div>
+      <label class="switch"><input type="checkbox" id="notify_email" /><span></span></label></div>
+    <div class="setting-row"><div class="grow"><div class="title">SMS alerts</div><div class="sub">A text when someone new who matches you joins.</div></div>
+      <label class="switch"><input type="checkbox" id="notify_sms" /><span></span></label></div>
+  </section>
+
+  <section class="card" id="password-card">
+    <h4 class="card-title">Password</h4>
+    <p class="muted" id="pw-state" style="margin:0 0 12px">Log in with your email and password on any device.</p>
+    <button class="btn btn-secondary btn-auto" id="pw-change-btn"><svg class="icon"><use href="#i-lock"/></svg><span id="pw-change-label">Change password</span></button>
+  </section>
+
+  <section class="card">
+    <h4 class="card-title">Account</h4>
+    <nav class="menu-list">
+      <a href="/profile/edit"><svg class="icon"><use href="#i-edit"/></svg>Edit profile<span class="chev"><svg class="icon"><use href="#i-chev"/></svg></span></a>
+      <a href="/plus"><svg class="icon"><use href="#i-crown"/></svg>Subscription &amp; payments<span class="chev"><svg class="icon"><use href="#i-chev"/></svg></span></a>
+      <a href="/safety"><svg class="icon"><use href="#i-shield"/></svg>Safety centre<span class="chev"><svg class="icon"><use href="#i-chev"/></svg></span></a>
+      <button id="logout-btn"><svg class="icon"><use href="#i-logout"/></svg>Log out</button>
+      <button id="delete-btn" class="danger"><svg class="icon"><use href="#i-trash"/></svg>Delete account</button>
+    </nav>
+  </section>
+  <p class="faint text-center" style="margin-top:18px">Changes save automatically.</p>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/pages/settings.js?v={{ asset_v }}"></script>{% endblock %}

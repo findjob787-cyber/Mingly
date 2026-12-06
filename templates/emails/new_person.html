@@ -1,0 +1,54 @@
+{% extends "base_email.html" %}
+{% block preheader %}{{ person_name }} just joined {{ app_name }} and you're a {{ compatibility }}% match.{% endblock %}
+
+{% block hero %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr>
+    <td align="center" style="background-color:#2a1236;background-image:linear-gradient(160deg,#2a1236 0%,#5b1a4f 55%,#ff3d7f 130%);padding:34px 24px 28px;">
+      {% if photo_url %}
+      <img src="{{ photo_url }}" width="120" height="120" alt="{{ person_name }}"
+           style="display:block;width:120px;height:120px;border-radius:60px;border:4px solid #ffffff;object-fit:cover;">
+      {% else %}
+      <div style="width:120px;height:120px;border-radius:60px;border:4px solid #ffffff;background-color:#ff3d7f;color:#ffffff;font-size:48px;line-height:120px;font-family:Georgia,serif;text-align:center;">{{ person_name[:1] }}</div>
+      {% endif %}
+      <div style="margin-top:16px;display:inline-block;background-color:#ffffff;color:#e8336f;font-size:13px;font-weight:bold;padding:6px 14px;border-radius:999px;">
+        &#10024; {{ compatibility }}% match
+      </div>
+    </td>
+  </tr>
+</table>
+{% endblock %}
+
+{% block content %}
+<p style="margin:0 0 6px;font-size:14px;color:#8b7d96;">Hi {{ recipient_name }},</p>
+<h1 style="margin:0 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:26px;line-height:32px;color:#22122e;">
+  Someone new just joined who matches you
+</h1>
+<p style="margin:0 0 18px;font-size:15px;line-height:23px;color:#4a3d55;">
+  <strong>{{ person_name }}{% if person_age %}, {{ person_age }}{% endif %}</strong>{% if person_city %} from {{ person_city }}{% endif %}
+  {% if verified %}<span style="color:#14a06b;font-weight:bold;">&#10004; Verified</span>{% endif %}
+  is new on {{ app_name }} &mdash; and our matching engine thinks you two could really click.
+</p>
+
+{% if reasons %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#fff4f8;border-radius:16px;margin-bottom:22px;">
+  <tr><td style="padding:16px 18px;">
+    <div style="font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#e8336f;margin-bottom:8px;">Why you match</div>
+    {% for r in reasons %}
+    <div style="font-size:14px;line-height:22px;color:#4a3d55;">&#9829;&nbsp; {{ r }}</div>
+    {% endfor %}
+  </td></tr>
+</table>
+{% endif %}
+
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center">
+  <tr>
+    <td align="center" style="border-radius:999px;background-color:#ff3d7f;background-image:linear-gradient(135deg,#ff3d7f,#ff8a4c);">
+      <a href="{{ base_url }}/home?focus={{ person_id }}" style="display:inline-block;padding:15px 34px;font-size:15px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:999px;">
+        See {{ person_name }}'s profile
+      </a>
+    </td>
+  </tr>
+</table>
+<p style="margin:18px 0 0;text-align:center;font-size:12px;color:#8b7d96;">Be the first to say hi &mdash; early likes get noticed more.</p>
+{% endblock %}

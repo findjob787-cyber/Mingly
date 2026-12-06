@@ -1,0 +1,10 @@
+{% extends "layouts/auth.html" %}
+{% block title %}Verify email — {{ app_name }}{% endblock %}
+{% block auth_back %}<a href="/signup" class="icon-btn" aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></a>{% endblock %}
+{% block auth_content %}
+<div class="steps"><i class="done"></i><i class="active"></i><i></i></div>
+<h1>Check your <span class="display-italic">inbox</span></h1>
+<p class="subtitle">Enter the 6-digit code we emailed to <strong id="target"></strong></p>
+{% include "partials/otp_form.html" %}
+{% endblock %}
+{% block scripts %}<script src="/static/js/pages/otp.js?v={{ asset_v }}" data-flow="signup-email"></script>{% endblock %}

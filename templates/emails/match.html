@@ -1,0 +1,29 @@
+{% extends "base_email.html" %}
+{% block preheader %}You and {{ person_name }} liked each other. Say hi!{% endblock %}
+
+{% block hero %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr>
+    <td align="center" style="background-color:#ff3d7f;background-image:linear-gradient(135deg,#ff3d7f,#ff8a4c);padding:34px 24px;">
+      <div style="font-family:Georgia,'Times New Roman',serif;font-size:34px;font-weight:bold;color:#ffffff;">It's a match!</div>
+      <div style="font-size:15px;color:#ffe7ef;margin-top:6px;">You and {{ person_name }} liked each other</div>
+    </td>
+  </tr>
+</table>
+{% endblock %}
+
+{% block content %}
+<p style="margin:0 0 18px;font-size:15px;line-height:23px;color:#4a3d55;">
+  Hi {{ recipient_name }}, great news &mdash; <strong>{{ person_name }}</strong> liked you back.
+  Conversations that start within 24 hours are 3&times; more likely to turn into a date.
+</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center">
+  <tr>
+    <td align="center" style="border-radius:999px;background-color:#22122e;">
+      <a href="{{ base_url }}/chat/{{ match_id }}" style="display:inline-block;padding:15px 34px;font-size:15px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:999px;">
+        Send a message
+      </a>
+    </td>
+  </tr>
+</table>
+{% endblock %}

@@ -1,0 +1,55 @@
+# Render Blueprint - "New +" -> "Blueprint" -> pick this repo.
+# Render builds the Dockerfile. Data, sessions and OTPs live in MongoDB Atlas.
+# Fill in the secret values (sync: false) in the Render dashboard when asked.
+services:
+  - type: web
+    name: mingly
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter            # a persistent disk needs a paid plan
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: WEB_CONCURRENCY
+        value: "1"
+      - key: MONGODB_URL
+        sync: false
+      - key: MONGODB_DB
+        value: mingly
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: DATA_ENCRYPTION_KEY
+        sync: false
+      - key: BLIND_INDEX_KEY
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_FROM_NUMBER
+        sync: false
+      - key: SMTP_USERNAME
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM_EMAIL
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash-lite
+    # Keeps photos and chat files across deploys/restarts.
+    disk:
+      name: mingly-data
+      mountPath: /var/data
+      sizeGB: 5

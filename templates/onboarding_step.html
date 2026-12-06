@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}A few questions — {{ app_name }}{% endblock %}
+{% block body %}
+<div class="app-main no-nav" id="onboarding-step-screen" data-step="{{ step }}" style="position:relative;z-index:1">
+  <header class="topbar">
+    <button class="icon-btn" id="step-back-btn" aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></button>
+    <span class="t-title"></span>
+    <span class="faint" id="step-progress-label">Step</span>
+  </header>
+  <div class="ob-progress"><i id="onboarding-progress-fill" style="width:0"></i></div>
+  <div class="page page-narrow" style="padding-top:26px" id="step-content">
+    <div class="skeleton" style="height:40px;width:70%;margin-bottom:20px"></div>
+    <div class="skeleton" style="height:180px"></div>
+  </div>
+  <div class="ob-nav page-narrow" id="onboarding-nav" style="width:100%;margin:0 auto">
+    <button class="btn-link" id="step-skip-btn">Skip</button>
+    <button class="btn btn-primary" id="step-continue-btn">Continue</button>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/pages/onboarding_step.js?v={{ asset_v }}"></script>{% endblock %}

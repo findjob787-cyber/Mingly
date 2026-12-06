@@ -1,0 +1,40 @@
+{% extends "layouts/auth.html" %}
+{% block title %}Log in — {{ app_name }}{% endblock %}
+{% block auth_content %}
+<h1>Welcome <span class="display-italic">back</span></h1>
+<p class="subtitle" id="login-sub">Log in with your email and password, or get a one-time code.</p>
+
+<div class="seg-tabs login-tabs" role="tablist" id="login-tabs">
+  <button type="button" role="tab" data-mode="password" class="on"><svg class="icon"><use href="#i-mail"/></svg>Email &amp; password</button>
+  <button type="button" role="tab" data-mode="otp"><svg class="icon"><use href="#i-phone"/></svg>Phone</button>
+</div>
+
+<form id="pw-form" novalidate>
+  <div class="field">
+    <label for="login-email">Email</label>
+    <input type="email" id="login-email" autocomplete="email" placeholder="you@example.com" />
+  </div>
+  <div class="field">
+    <div class="label-row"><label for="login-password">Password</label><a href="/forgot-password" class="btn-link" style="font-size:13px">Forgot password?</a></div>
+    <div class="pw-wrap">
+      <input type="password" id="login-password" autocomplete="current-password" placeholder="Your password" />
+      <button type="button" class="pw-toggle" data-toggle="login-password" aria-label="Show password">Show</button>
+    </div>
+  </div>
+  <button class="btn btn-primary" id="pw-submit" type="submit">Log in</button>
+  <div class="alert" id="pw-alert"></div>
+</form>
+
+<form id="login-form" class="hidden" novalidate>
+  <div class="field">
+    <label for="phone">Mobile number</label>
+    <input type="tel" id="phone" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" />
+    <div class="input-hint"><span>We'll email a login code to your account's address.</span></div>
+  </div>
+  <button class="btn btn-primary" id="submit-btn" type="submit">Send login code</button>
+  <div class="alert" id="form-alert"></div>
+</form>
+<p class="forgot-line"><a href="/forgot-password" class="btn-link">Forgot password?</a> &middot; reset it by email or by phone</p>
+<p class="auth-foot">New to {{ app_name }}? <a href="/signup">Create an account</a></p>
+{% endblock %}
+{% block scripts %}<script src="/static/js/pages/login.js?v={{ asset_v }}"></script>{% endblock %}

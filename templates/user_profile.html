@@ -1,0 +1,13 @@
+{% extends "layouts/app.html" %}
+{% block title %}Profile — {{ app_name }}{% endblock %}
+{% block body_attrs %}data-user-id="{{ user_id }}"{% endblock %}
+{% block app_content %}
+<header class="topbar">
+  <button class="icon-btn" id="back-btn" aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></button>
+  <span class="t-title" id="u-title">Profile</span>
+</header>
+<div class="page page-narrow" id="u-root">
+  <div class="skeleton" style="aspect-ratio:4/5;border-radius:28px"></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/pages/user_profile.js?v={{ asset_v }}"></script>{% endblock %}

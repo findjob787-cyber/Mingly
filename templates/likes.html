@@ -1,0 +1,23 @@
+{% extends "layouts/app.html" %}
+{% set active = "likes" %}
+{% block title %}Likes — {{ app_name }}{% endblock %}
+{% block app_content %}
+<header class="topbar"><span class="t-title">Likes</span>
+  <div class="t-actions"><a href="/notifications" class="icon-btn" aria-label="Notifications"><svg class="icon"><use href="#i-bell"/></svg><span class="count-dot" data-badge="notifications"></span></a></div>
+</header>
+<div class="page">
+  <div id="profile-nudge"></div>
+  <div class="seg-tabs" role="tablist" id="like-tabs">
+    <button type="button" role="tab" data-tab="received" class="on"><svg class="icon"><use href="#i-heart"/></svg>Received <span class="n" id="n-received">0</span></button>
+    <button type="button" role="tab" data-tab="sent"><svg class="icon"><use href="#i-send"/></svg>Sent <span class="n" id="n-sent">0</span></button>
+    <button type="button" role="tab" data-tab="blocked"><svg class="icon"><use href="#i-ban"/></svg>Blocked <span class="n" id="n-blocked">0</span></button>
+  </div>
+  <div class="hero-banner" id="likes-hint"><svg class="icon"><use href="#i-sparkle"/></svg>
+    <div><strong id="hint-title">These people already like you</strong><div class="faint" id="hint-sub">Accept to match instantly &mdash; once it's mutual they move to Chats.</div></div>
+  </div>
+  <div id="likes" class="likes-grid">
+    {% for _ in range(6) %}<div class="skeleton" style="aspect-ratio:3/4"></div>{% endfor %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/pages/likes.js?v={{ asset_v }}"></script>{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "layouts/auth.html" %}
+{% block title %}Enter code — {{ app_name }}{% endblock %}
+{% block auth_back %}<a href="/login" class="icon-btn" aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></a>{% endblock %}
+{% block auth_content %}
+<h1>Enter your <span class="display-italic">code</span></h1>
+<p class="subtitle">We sent a 6-digit code to <strong id="target"></strong>. Check your inbox (and spam folder).</p>
+{% include "partials/otp_form.html" %}
+{% endblock %}
+{% block scripts %}<script src="/static/js/pages/otp.js?v={{ asset_v }}" data-flow="login"></script>{% endblock %}

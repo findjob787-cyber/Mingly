@@ -1,0 +1,35 @@
+{% extends "layouts/auth.html" %}
+{% block title %}Create account — {{ app_name }}{% endblock %}
+{% block auth_content %}
+<div class="steps"><i class="active"></i><i></i><i></i></div>
+<h1>Let's get you <span class="display-italic">started</span></h1>
+<p class="subtitle">We verify your email, then your phone. Takes under a minute.</p>
+
+<form id="signup-form" novalidate>
+  <div class="field">
+    <label for="name">Your first name</label>
+    <input type="text" id="name" autocomplete="given-name" placeholder="How should we call you?" maxlength="60" required />
+  </div>
+  <div class="field">
+    <label for="email">Email</label>
+    <input type="email" id="email" autocomplete="email" placeholder="you@example.com" required />
+  </div>
+  <div class="field">
+    <label for="phone">Mobile number</label>
+    <input type="tel" id="phone" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" required />
+    <div class="input-hint"><span>We'll text a code. Never shown to anyone before you match.</span></div>
+  </div>
+  <div class="field">
+    <label for="password">Create a password</label>
+    <div class="pw-wrap">
+      <input type="password" id="password" autocomplete="new-password" placeholder="At least 8 characters" />
+      <button type="button" class="pw-toggle" data-toggle="password" aria-label="Show password">Show</button>
+    </div>
+    <div class="pw-rules" id="pw-rules"></div>
+  </div>
+  <button class="btn btn-primary" id="submit-btn" type="submit">Signup</button>
+  <div class="alert" id="form-alert"></div>
+</form>
+<p class="auth-foot">Already on {{ app_name }}? <a href="/login">Log in</a></p>
+{% endblock %}
+{% block scripts %}<script src="/static/js/pages/signup.js?v={{ asset_v }}"></script>{% endblock %}

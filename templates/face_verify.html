@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Verify it's you — {{ app_name }}{% endblock %}
+{% block body %}
+<div class="app-main no-nav" style="position:relative;z-index:1">
+  <header class="topbar">
+    <a href="/profile/about" class="icon-btn" aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></a>
+    <span class="t-title"></span>
+    <span class="faint">Final step</span>
+  </header>
+  <div class="ob-progress"><i style="width:95%"></i></div>
+  <div class="page page-narrow text-center" style="padding-top:22px">
+    <h2>Show us your <span class="display-italic">smile</span></h2>
+    <p class="subtitle">A quick live selfie earns you the blue Verified badge and becomes your main photo. Verified profiles get up to 3&times; more matches.</p>
+
+    <div id="intro">
+      <div class="dialog-icon" style="width:110px;height:110px;border-radius:50%;background:var(--gradient);color:#fff;box-shadow:var(--glow)">
+        <svg class="icon" style="width:48px;height:48px"><use href="#i-camera"/></svg>
+      </div>
+      <div class="verify-steps" style="text-align:left">
+        <div><svg class="icon"><use href="#i-check-circle"/></svg>Find good light and face the camera</div>
+        <div><svg class="icon"><use href="#i-check-circle"/></svg>Remove sunglasses or masks</div>
+        <div><svg class="icon"><use href="#i-check-circle"/></svg>When all 5 checks turn green, hold still for 5 seconds &mdash; we snap automatically</div>
+      </div>
+      <label class="checkbox-row" style="text-align:left">
+        <input type="checkbox" id="consent" />
+        <span>I agree to camera access and to {{ app_name }} using this selfie to verify my identity. Only the verification result is stored &mdash; never biometric data.</span>
+      </label>
+    </div>
+
+    <div class="cam-frame hidden" id="camera-wrap">
+      <video id="camera-video" autoplay playsinline muted></video>
+      <div class="cam-guide" id="cam-guide" aria-hidden="true"></div>
+      <div class="cam-count" id="camera-countdown"></div>
+    </div>
+    <div class="fv-live hidden" id="fv-live">
+      <p class="fv-status" id="fv-status" aria-live="polite">Starting camera...</p>
+      <ul class="fv-checks" id="fv-checks"></ul>
+    </div>
+    <canvas id="camera-canvas" class="hidden"></canvas>
+
+    <div class="btn-stack">
+      <button class="btn btn-primary" id="start-camera-btn"><svg class="icon"><use href="#i-camera"/></svg>Take my selfie</button>
+      <button class="btn-link" id="skip-btn">I'll do this later</button>
+    </div>
+    <div class="alert" id="form-alert"></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/pages/face_verify.js?v={{ asset_v }}"></script>{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="auth-shell">
+  <aside class="auth-art" aria-hidden="true">
+    <i class="art-blob b1"></i><i class="art-blob b2"></i><i class="art-blob b3"></i>
+    <a href="/" class="brand" style="position:relative;z-index:1"><img src="/static/img/logo.svg" alt="" />{{ app_name }}</a>
+    <div class="art-copy">
+      <h1>Real people.<br /><span class="display-italic">Real sparks.</span></h1>
+      <p>Every profile is verified by a trusted source, every match is mutual, and every chat is end-to-end encrypted. Dating, the way it should feel.</p>
+    </div>
+    <div class="art-cards">
+      <div class="match-pill">&#10024; 94% match</div>
+      <div class="float-card f1"><div class="fc-photo">A</div><strong>Aanya, 26</strong><div class="faint">Loves travel &amp; music</div></div>
+      <div class="float-card f2"><div class="fc-photo">R</div><strong>Rohan, 28</strong><div class="faint">3 km away &middot; Verified</div></div>
+    </div>
+  </aside>
+  <main class="auth-main">
+    <div class="auth-top">
+      {% block auth_back %}<a href="/" class="icon-btn" aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></a>{% endblock %}
+      <a href="/" class="brand"><img src="/static/img/logo.svg" alt="" />{{ app_name }}</a>
+      <span style="width:42px"></span>
+    </div>
+    <div class="auth-body">
+      <div class="community-badge" id="community-badge" hidden>
+        <span class="cb-dot"></span><span id="community-text"></span>
+      </div>
+      {% block auth_content %}{% endblock %}
+    </div>
+    <div class="secure-note"><svg class="icon"><use href="#i-lock"/></svg> End-to-end encrypted</div>
+  </main>
+</div>
+{% endblock %}

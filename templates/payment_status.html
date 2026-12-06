@@ -1,0 +1,14 @@
+{% extends "layouts/app.html" %}
+{% set active = "me" %}
+{% block title %}Payment status — {{ app_name }}{% endblock %}
+{% block app_content %}
+<header class="topbar"><span class="t-title">Payment</span></header>
+<div class="page page-narrow" id="status-root">
+  <div class="status-hero">
+    <div class="status-icon wait"><svg class="icon"><use href="#i-refresh"/></svg></div>
+    <h2>Confirming your payment</h2>
+    <p class="subtitle">Please don't close this page. This usually takes a few seconds.</p>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/pages/payment_status.js?v={{ asset_v }}"></script>{% endblock %}

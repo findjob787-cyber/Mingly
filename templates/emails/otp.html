@@ -1,0 +1,22 @@
+{% extends "base_email.html" %}
+{% block preheader %}{{ headline or "Your code" }}: {{ otp }}{% endblock %}
+
+{% block content %}
+<h1 style="margin:0 0 10px;font-family:Georgia,'Times New Roman',serif;font-size:26px;color:#22122e;">{{ headline or "Verify your email" }}</h1>
+<p style="margin:0 0 22px;font-size:15px;line-height:23px;color:#4a3d55;">
+  {{ line or "Use this code to continue." }} It expires in {{ minutes }} minutes.
+</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr>
+    <td align="center" style="background-color:#fff4f8;border-radius:16px;padding:22px;">
+      <span style="font-family:'Courier New',monospace;font-size:36px;font-weight:bold;letter-spacing:10px;color:#e8336f;">{{ otp }}</span>
+    </td>
+  </tr>
+</table>
+<p style="margin:22px 0 0;font-size:13px;line-height:20px;color:#8b7d96;">
+  {% if purpose in ("reset", "change") %}Didn't ask to change your password? Ignore this email &mdash; your password stays the same.
+  {% else %}Didn't request this? You can safely ignore this email &mdash; nobody can sign in without this code.{% endif %}
+  {{ app_name }} will never ask you for it by phone or chat.
+</p>
+{% endblock %}
+{% block footer_extra %}This is an automated security email.{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "layouts/app.html" %}
+{% set active = "matches" %}
+{% block title %}Chats — {{ app_name }}{% endblock %}
+{% block app_content %}
+<header class="topbar"><span class="t-title">Chats</span>
+  <div class="t-actions"><a href="/notifications" class="icon-btn" aria-label="Notifications"><svg class="icon"><use href="#i-bell"/></svg><span class="count-dot" data-badge="notifications"></span></a></div>
+</header>
+<div class="page">
+  <div id="profile-nudge"></div>
+  <div id="matches-root">
+    <div class="skeleton" style="height:90px;margin-bottom:20px"></div>
+    {% for _ in range(4) %}<div class="skeleton" style="height:64px;margin-bottom:12px"></div>{% endfor %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/pages/matches.js?v={{ asset_v }}"></script>{% endblock %}

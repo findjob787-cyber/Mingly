@@ -1,0 +1,2 @@
+requireAuth();
+refreshChrome();

@@ -1,0 +1,10 @@
+{% extends "layouts/auth.html" %}
+{% block title %}Verify phone — {{ app_name }}{% endblock %}
+{% block auth_back %}<span style="width:42px"></span>{% endblock %}
+{% block auth_content %}
+<div class="steps"><i class="done"></i><i class="done"></i><i class="active"></i></div>
+<h1>Last step: your <span class="display-italic">phone</span></h1>
+<p class="subtitle">Enter the 6-digit code we texted to your mobile number.</p>
+{% include "partials/otp_form.html" %}
+{% endblock %}
+{% block scripts %}<script src="/static/js/pages/otp.js?v={{ asset_v }}" data-flow="signup-phone"></script>{% endblock %}

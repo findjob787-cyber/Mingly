@@ -1,0 +1,16 @@
+{% extends "layouts/app.html" %}
+{% set active = "me" %}
+{% block title %}My profile — {{ app_name }}{% endblock %}
+{% block app_content %}
+<header class="topbar"><span class="t-title">My profile</span>
+  <div class="t-actions">
+    <a href="/notifications" class="icon-btn" aria-label="Notifications"><svg class="icon"><use href="#i-bell"/></svg><span class="count-dot" data-badge="notifications"></span></a>
+    <a href="/settings" class="icon-btn" aria-label="Settings"><svg class="icon"><use href="#i-sliders"/></svg></a>
+  </div>
+</header>
+<div class="page page-wide" id="profile-root">
+  <div class="skeleton" style="height:260px;margin-top:8px"></div>
+  <div class="skeleton" style="height:160px;margin-top:18px"></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/pages/my_profile.js?v={{ asset_v }}"></script>{% endblock %}

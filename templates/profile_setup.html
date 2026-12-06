@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Your profile — {{ app_name }}{% endblock %}
+{% block body %}
+<div class="app-main no-nav" style="position:relative;z-index:1">
+  <header class="topbar">
+    <a href="/" class="brand" style="font-size:20px"><img src="/static/img/logo.svg" alt="" style="width:30px;height:30px" />{{ app_name }}</a>
+    <span class="t-title"></span>
+    <span class="faint">Step 1 of 3</span>
+  </header>
+  <div class="ob-progress"><i style="width:15%"></i></div>
+  <div class="page page-narrow" style="padding-top:22px">
+    <h2>The <span class="display-italic">basics</span></h2>
+    <p class="subtitle">This helps us show you to the right people. You must be 18+ to use {{ app_name }}.</p>
+
+    <form id="setup-form" novalidate>
+      <div class="field">
+        <label>Photos <span class="faint">(5 needed: 2 selfies + 3 photos &middot; the main selfie is taken on the next step)</span></label>
+        <div class="photo-slots">
+          <div class="photo-slot" aria-label="Main photo (from selfie)"><span class="ps-label">Selfie</span><svg class="icon" style="width:30px;height:30px"><use href="#i-camera"/></svg></div>
+          <label class="photo-slot" id="slot-5" for="photo-5">
+            <span class="ps-label">Selfie 2</span><span class="ps-plus"><svg class="icon"><use href="#i-camera"/></svg></span>
+            <input type="file" id="photo-5" accept="image/jpeg,image/png,image/webp" capture="user" hidden />
+          </label>
+          {% for slot in [2, 3, 4] %}
+          <label class="photo-slot" id="slot-{{ slot }}" for="photo-{{ slot }}">
+            <span class="ps-label">Photo {{ slot - 1 }}</span><span class="ps-plus"><svg class="icon"><use href="#i-plus"/></svg></span>
+            <input type="file" id="photo-{{ slot }}" accept="image/jpeg,image/png,image/webp" hidden />
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="dob">Birthday</label>
+          <input type="date" id="dob" required />
+        </div>
+        <div class="field">
+          <label for="gender">I am a</label>
+          <select id="gender" required>
+            <option value="">Select</option>
+            <option value="female">Woman</option>
+            <option value="male">Man</option>
+            <option value="other">Non-binary / other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="language">Main language</label>
+          <select id="language">
+            <option value="">Select</option>
+            {% for l in ["English","Hindi","Punjabi","Bengali","Tamil","Telugu","Marathi","Gujarati","Kannada","Malayalam","Urdu","Other"] %}<option value="{{ l }}">{{ l }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="field">
+          <label for="height">Height (cm)</label>
+          <input type="number" id="height" min="90" max="250" placeholder="e.g. 170" inputmode="numeric" />
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="range-head"><label style="margin:0">Show me people aged</label><strong id="age-label">21 – 35</strong></div>
+        <div class="dual-range">
+          <input type="range" id="age-min" min="18" max="80" value="21" aria-label="Minimum age" />
+          <input type="range" id="age-max" min="18" max="80" value="35" aria-label="Maximum age" />
+        </div>
+      </div>
+
+
+      <button class="btn btn-primary" id="submit-btn" type="submit">Continue</button>
+      <div class="alert" id="form-alert"></div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/pages/profile_setup.js?v={{ asset_v }}"></script>{% endblock %}

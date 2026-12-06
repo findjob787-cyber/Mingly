@@ -1,0 +1,14 @@
+{% extends "layouts/app.html" %}
+{% set active = "notifications" %}
+{% block title %}Notifications — {{ app_name }}{% endblock %}
+{% block app_content %}
+<header class="topbar">
+  <a href="/home" class="icon-btn hide-desktop" aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></a>
+  <span class="t-title">Notifications</span>
+  <button class="btn btn-secondary btn-sm" id="read-all" disabled>Mark all read</button>
+</header>
+<div class="page page-narrow" id="notif-root">
+  {% for _ in range(5) %}<div class="skeleton" style="height:64px;margin-bottom:12px"></div>{% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/pages/notifications.js?v={{ asset_v }}"></script>{% endblock %}

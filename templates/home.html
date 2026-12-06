@@ -1,0 +1,50 @@
+{% extends "layouts/app.html" %}
+{% set active = "discover" %}
+{% block title %}Discover — {{ app_name }}{% endblock %}
+{% block app_content %}
+<header class="topbar">
+  <a href="/home" class="brand hide-desktop" style="font-size:21px"><img src="/static/img/logo.svg" alt="" style="width:32px;height:32px" />{{ app_name }}</a>
+  <span class="t-title hide-mobile">Discover</span>
+  <span class="t-title hide-desktop"></span>
+  <div class="t-actions">
+    <a href="/notifications" class="icon-btn" aria-label="Notifications"><svg class="icon"><use href="#i-bell"/></svg><span class="count-dot" data-badge="notifications"></span></a>
+    <button type="button" class="icon-btn" id="filter-icon" aria-label="Discover filters"><svg class="icon"><use href="#i-sliders"/></svg></button>
+  </div>
+</header>
+<div class="page">
+  <div class="feed-wrap">
+    <div id="profile-nudge" class="deck-nudge"></div>
+    <div id="location-banner"></div>
+    <div class="feed-tools">
+      <div class="people-search feed-search">
+        <svg class="icon"><use href="#i-compass"/></svg>
+        <input id="feed-q" type="search" placeholder="Search name, city, interest..." maxlength="60" autocomplete="off" aria-label="Search people in Discover" />
+      </div>
+      <div class="seg-tabs deck-sort" role="tablist" id="deck-sort">
+        <button type="button" data-sort="best" class="on"><svg class="icon"><use href="#i-sparkle"/></svg>For you</button>
+        <button type="button" data-sort="nearby"><svg class="icon"><use href="#i-pin"/></svg>Nearby</button>
+        <button type="button" data-sort="people"><svg class="icon"><use href="#i-users"/></svg>People<span class="count-dot" data-badge="people"></span></button>
+      </div>
+    </div>
+    <div id="people-panel" class="hidden">
+      <div class="seg-tabs" role="tablist" id="people-tabs">
+        <button type="button" role="tab" data-tab="all" class="on"><svg class="icon"><use href="#i-users"/></svg>Everyone <span class="n" id="n-all">0</span></button>
+        <button type="button" role="tab" data-tab="requests"><svg class="icon"><use href="#i-bell"/></svg>Requests <span class="n" id="n-requests">0</span></button>
+      </div>
+      <div class="people-search">
+        <svg class="icon"><use href="#i-compass"/></svg>
+        <input id="people-q" type="search" placeholder="Search by name or city" maxlength="60" autocomplete="off" aria-label="Search people" />
+      </div>
+      <p class="faint people-note"><svg class="icon"><use href="#i-lock"/></svg>Phone numbers and emails stay private until you connect and they allow sharing.</p>
+      <div id="people" class="people-grid"></div>
+      <div class="text-center" style="margin-top:18px"><button class="btn btn-ghost btn-auto hidden" id="more-btn">Show more</button></div>
+    </div>
+    <div id="feed" class="feed" aria-live="polite">
+      {% for _ in range(2) %}<div class="post skeleton" style="height:560px"></div>{% endfor %}
+    </div>
+    <div id="feed-more" class="feed-more"></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/pages/people.js?v={{ asset_v }}"></script>
+<script src="/static/js/pages/home.js?v={{ asset_v }}"></script>{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base_email.html" %}
+{% block preheader %}Payment of ₹{{ amount }} received. {{ plan_name }} is active until {{ valid_until }}.{% endblock %}
+
+{% block hero %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr>
+    <td align="center" style="background-color:{{ theme.from }};background-image:linear-gradient(135deg,{{ theme.from }},{{ theme.to }});padding:30px 24px 34px;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr>
+        <td width="84" height="84" align="center" valign="middle"
+            style="width:84px;height:84px;border-radius:42px;background-color:rgba(255,255,255,0.22);border:3px solid rgba(255,255,255,0.7);font-size:40px;line-height:84px;">{{ theme.emoji|safe }}</td>
+      </tr></table>
+      <div style="display:inline-block;margin-top:12px;padding:4px 12px;border-radius:999px;background-color:rgba(255,255,255,0.22);font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#ffffff;">{{ theme.tier }}</div>
+      <div style="font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#ffffff;opacity:0.9;margin-top:12px;">Payment successful</div>
+      <div style="font-family:Georgia,'Times New Roman',serif;font-size:40px;font-weight:bold;color:#ffffff;margin-top:6px;">&#8377;{{ amount }}</div>
+      <div style="font-size:15px;color:#ffffff;opacity:0.92;margin-top:6px;">{{ plan_name }} is now active</div>
+    </td>
+  </tr>
+</table>
+{% endblock %}
+
+{% block content %}
+<p style="margin:0 0 20px;font-size:15px;line-height:23px;color:#4a3d55;">
+  Hi {{ recipient_name }}, thank you for upgrading! Your payment was received and your plan is active right now.
+  Here is your receipt.
+</p>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+       style="border:1px solid #f0e4ec;border-radius:16px;border-collapse:separate;background-color:{{ theme.tint }};">
+  {% for label, value in rows %}
+  <tr>
+    <td style="padding:12px 16px;font-size:13px;color:#8b7d96;{% if not loop.last %}border-bottom:1px solid #f0e4ec;{% endif %}">{{ label }}</td>
+    <td align="right" style="padding:12px 16px;font-size:14px;font-weight:bold;color:#22122e;word-break:break-all;{% if not loop.last %}border-bottom:1px solid #f0e4ec;{% endif %}">{{ value }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% if perks %}
+<p style="margin:24px 0 8px;font-size:14px;font-weight:bold;color:#22122e;">What you get</p>
+<ul style="margin:0 0 4px;padding-left:20px;font-size:14px;line-height:22px;color:#4a3d55;">
+  {% for perk in perks %}<li>{{ perk }}</li>{% endfor %}
+</ul>
+{% endif %}
+
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin-top:26px;">
+  <tr>
+    <td align="center" style="border-radius:999px;background-color:{{ theme.accent }};">
+      <a href="{{ base_url }}/home" style="display:inline-block;padding:15px 34px;font-size:15px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:999px;">
+        Start matching
+      </a>
+    </td>
+  </tr>
+</table>
+
+<p style="margin:24px 0 0;font-size:12px;line-height:18px;color:#8b7d96;text-align:center;">
+  Keep this email as your receipt. Questions about this payment? Reply with the Payment ID above.
+</p>
+{% endblock %}
+
+{% block footer_extra %}This is a receipt for a payment on your {{ app_name }} account.{% endblock %}

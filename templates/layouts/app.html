@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% set nav = [
+  ("discover", "/home", "i-compass", "Discover"),
+  ("likes", "/likes", "i-sparkle", "Likes"),
+  ("matches", "/matches", "i-chat", "Chats"),
+  ("events", "/events", "i-calendar", "Events"),
+  ("me", "/me", "i-user", "Profile"),
+] %}
+{% block body %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <a href="/home" class="brand"><img src="/static/img/logo.svg" alt="" />{{ app_name }}</a>
+    {% for key, href, icon, label in nav %}
+    <a class="side-link {% if active == key %}active{% endif %}" href="{{ href }}">
+      <svg class="icon"><use href="#{{ icon }}"/></svg>{{ label }}
+      {% if key == "likes" %}<span class="count-dot" data-badge="likes"></span>{% endif %}
+      {% if key == "discover" %}<span class="count-dot" data-badge="people"></span>{% endif %}
+      {% if key == "matches" %}<span class="count-dot" data-badge="chats"></span>{% endif %}
+    </a>
+    {% endfor %}
+    <a class="side-link {% if active == 'notifications' %}active{% endif %}" href="/notifications">
+      <svg class="icon"><use href="#i-bell"/></svg>Notifications<span class="count-dot" data-badge="notifications"></span>
+    </a>
+    <a class="side-link {% if active == 'settings' %}active{% endif %}" href="/settings">
+      <svg class="icon"><use href="#i-sliders"/></svg>Settings
+    </a>
+    <div class="side-foot">
+      <a class="side-me" href="/me">
+        <div class="avatar" id="side-avatar">&middot;</div>
+        <div><div class="nm" id="side-name">My profile</div><div class="faint">View &amp; edit</div></div>
+      </a>
+    </div>
+  </aside>
+
+  <main class="app-main {% block main_class %}{% endblock %}">
+    {% block app_content %}{% endblock %}
+  </main>
+
+  {% block tabbar %}
+  <nav class="tabbar" aria-label="Main">
+    {% for key, href, icon, label in nav %}
+    <a class="tab {% if active == key %}active{% endif %}" href="{{ href }}">
+      <span class="tab-ico"><svg class="icon"><use href="#{{ icon }}"/></svg>
+        {% if key == "likes" %}<span class="count-dot" data-badge="likes"></span>{% endif %}
+        {% if key == "discover" %}<span class="count-dot" data-badge="people"></span>{% endif %}
+        {% if key == "matches" %}<span class="count-dot" data-badge="chats"></span>{% endif %}
+      </span>{{ label }}
+    </a>
+    {% endfor %}
+  </nav>
+  {% endblock %}
+</div>
+{% endblock %}

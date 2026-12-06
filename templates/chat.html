@@ -1,0 +1,62 @@
+{% extends "layouts/app.html" %}
+{% set active = "matches" %}
+{% block title %}Chat — {{ app_name }}{% endblock %}
+{% block body_attrs %}data-match-id="{{ match_id }}"{% endblock %}
+{% block main_class %}no-nav{% endblock %}
+{% block tabbar %}{% endblock %}
+{% block app_content %}
+<div class="chat-page" id="chat-page">
+  <header class="chat-head">
+    <a href="/matches" class="icon-btn" aria-label="Back to chats"><svg class="icon"><use href="#i-back"/></svg></a>
+    <a class="who" id="chat-who" href="#"><div class="avatar avatar-sm">&middot;</div><div><div class="nm">Loading...</div><div class="st off"></div></div></a>
+    <button class="icon-btn call-start" id="audio-call-btn" aria-label="Start audio call" title="Audio call"><svg class="icon"><use href="#i-phone"/></svg></button>
+    <button class="icon-btn call-start" id="call-btn" aria-label="Start video call" title="Video call"><svg class="icon"><use href="#i-video"/></svg></button>
+    <div class="menu-wrap">
+      <button class="icon-btn" id="chat-menu-btn" aria-label="More options" aria-haspopup="true"><svg class="icon"><use href="#i-more"/></svg></button>
+      <div class="menu hidden" id="chat-menu" role="menu">
+        <a href="#" id="m-profile" role="menuitem"><svg class="icon"><use href="#i-user"/></svg>View profile</a>
+        <button id="m-unmatch" role="menuitem"><svg class="icon"><use href="#i-x"/></svg>Unmatch</button>
+        <button id="m-report" role="menuitem"><svg class="icon"><use href="#i-flag"/></svg>Report</button>
+        <button id="m-block" class="danger" role="menuitem"><svg class="icon"><use href="#i-ban"/></svg>Block</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="chat-body">
+    <!-- Video call stage: peer-to-peer, end-to-end encrypted by the browsers -->
+    <section class="call-stage hidden" id="call-stage" aria-label="Video call">
+      <video id="remote-video" class="remote-video" autoplay playsinline></video>
+      <div class="call-status" id="call-status">Calling...</div>
+      <video id="local-video" class="local-video" autoplay playsinline muted></video>
+      <div class="call-e2e"><svg class="icon"><use href="#i-lock"/></svg>End-to-end encrypted</div>
+      <div class="call-controls">
+        <button class="cc-btn" id="cc-mic" aria-label="Mute microphone" title="Mute"><svg class="icon"><use href="#i-mic"/></svg></button>
+        <button class="cc-btn" id="cc-cam" aria-label="Turn camera off" title="Camera"><svg class="icon"><use href="#i-video"/></svg></button>
+        <button class="cc-btn" id="cc-screen" aria-label="Share screen" title="Share screen"><svg class="icon"><use href="#i-screen"/></svg></button>
+        <button class="cc-btn cc-chat" id="cc-chat" aria-label="Show chat" title="Chat"><svg class="icon"><use href="#i-chat"/></svg></button>
+        <button class="cc-btn cc-end" id="cc-end" aria-label="End call" title="End call"><svg class="icon"><use href="#i-phone-off"/></svg></button>
+      </div>
+    </section>
+
+    <div class="chat-pane">
+      <div class="chat-scroll" id="chat-messages" aria-live="polite"></div>
+      <div class="wing-strip hidden" id="wing-strip" aria-live="polite"></div>
+      <form class="chat-compose" id="chat-form">
+        <!-- WhatsApp-style: one rounded bar with emoji, text, wingman and attach; send button beside it -->
+        <div class="cmp-bar">
+          <button type="button" class="cmp-ic emoji-btn" id="emoji-btn" aria-label="Emoji" title="Emoji"><span aria-hidden="true">&#128578;</span></button>
+          <textarea id="chat-input" rows="1" placeholder="Message" maxlength="2000" aria-label="Message"></textarea>
+          <button type="button" class="cmp-ic wing-btn hidden" id="wing-btn" aria-label="Wingman reply ideas" title="Wingman: reply ideas"><svg class="icon"><use href="#i-sparkle"/></svg></button>
+          <button type="button" class="cmp-ic attach-btn" id="attach-btn" aria-label="Share a photo or file" title="Share a photo or file"><svg class="icon"><use href="#i-clip"/></svg></button>
+        </div>
+        <input type="file" id="attach-input" hidden
+               accept="image/jpeg,image/png,image/webp,image/gif,application/pdf,text/plain,application/zip,.doc,.docx,.xls,.xlsx,.ppt,.pptx,audio/mpeg,audio/mp4,video/mp4,video/quicktime" />
+        <button class="send-btn" id="chat-send-btn" type="submit" aria-label="Send" disabled><svg class="icon"><use href="#i-send"/></svg></button>
+      </form>
+      <!-- Emoji keyboard: docked under the bar (replaces the phone keyboard, like WhatsApp) -->
+      <div class="emoji-panel hidden" id="emoji-panel" role="dialog" aria-label="Choose an emoji"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/pages/chat.js?v={{ asset_v }}"></script>{% endblock %}
